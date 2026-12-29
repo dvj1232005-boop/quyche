@@ -461,7 +461,7 @@
         }
 
         /* =========================================================
-        12. ADMIN BACKGROUND MUSIC SETTINGS (URL ONLY)
+        12. ADMIN BACKGROUND MUSIC SETTINGS (URL & YOUTUBE)
         ========================================================= */
         .bg-music-admin-card {
             background: linear-gradient(145deg, var(--bg-glass-heavy) 0%, rgba(99, 102, 241, 0.06) 100%);
@@ -537,6 +537,7 @@
             font-size: 11.5px;
             color: var(--text-muted);
             line-height: 1.4;
+            word-break: break-all;
         }
 
         /* =========================================================
@@ -588,7 +589,7 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            max-width: 110px;
+            max-width: 130px;
         }
         .bgm-vol-wrap {
             display: flex;
@@ -625,6 +626,18 @@
             border: none;
             box-shadow: 0 0 6px var(--primary-glow);
             cursor: pointer;
+        }
+
+        /* Vùng chứa ẩn cho YouTube IFrame Player */
+        #ytPlayerHost {
+            position: fixed;
+            left: -9999px;
+            top: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
         }
 
         @media (max-width: 600px) {
@@ -826,7 +839,7 @@
                 </div>
             </div>
 
-            <!-- Cài đặt URL nhạc nền tự động phát (Đồng bộ Firebase Realtime Database) -->
+            <!-- Cài đặt URL nhạc nền tự động phát (Hỗ trợ cả link YouTube & MP3 trực tiếp) -->
             <section class="bg-music-admin-card" id="bgMusicAdminCard">
                 <div class="bm-header">
                     <div class="bm-title">
@@ -840,11 +853,11 @@
                     <span class="live-badge" id="bmSyncBadge"><span class="dot"></span>SYNC</span>
                 </div>
                 <div class="bm-input-row">
-                    <input type="text" id="bgMusicUrlInput" class="bm-url-input" placeholder="Dán link URL nhạc MP3 trực tiếp (https://...)" data-i18n-placeholder="bmUrlPlaceholder" autocomplete="off">
+                    <input type="text" id="bgMusicUrlInput" class="bm-url-input" placeholder="Dán link YouTube hoặc URL MP3 trực tiếp..." data-i18n-placeholder="bmUrlPlaceholder" autocomplete="off">
                     <button type="button" id="saveBgMusicBtn" class="bm-save-btn" data-i18n="bmSaveBtn">Lưu</button>
                 </div>
                 <div class="bm-hint" id="bmCurrentHint" data-i18n="bmHint">
-                    Hỗ trợ URL MP3 / WAV / OGG / M4A tương thích HTML5 Audio. Để trống và nhấn Lưu để tắt nhạc nền.
+                    Hỗ trợ cả link YouTube (youtu.be, youtube.com) và URL âm thanh trực tiếp (MP3 / WAV / OGG / M4A). Để trống và nhấn Lưu để tắt nhạc nền.
                 </div>
             </section>
 
@@ -871,7 +884,7 @@
     </main>
 </div>
 
-<!-- Thanh điều khiển nhạc nền nhỏ gọn (tự ẩn khi chưa có URL nhạc) -->
+<!-- Thanh điều khiển nhạc nền nhỏ gọn -->
 <div class="bgm-bar hidden" id="bgmBar" role="region" aria-label="Điều khiển nhạc nền">
     <button type="button" class="bgm-btn" id="bgmToggleBtn" title="Bật / Tắt nhạc" aria-label="Bật hoặc tắt nhạc">
         <svg id="bgmSoundOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -898,6 +911,7 @@
     </div>
 </div>
 <audio id="bgAudio" loop preload="auto"></audio>
+<div id="ytPlayerHost"><div id="ytPlayerEl"></div></div>
 
 <footer>
     ©2026 DangTung<span class="pro-text">Pro</span> Enterprise.<br>
@@ -929,10 +943,10 @@
             recentActivity: "Hoạt Động Đăng Ký Realtime",
             regAtLabel: "Đăng ký lúc", updAtLabel: "Cập nhật lúc", tagNew: "Mới", tagUpdated: "Cập nhật",
             bmAdminTitle: "Nhạc Nền Tự Động Phát",
-            bmUrlPlaceholder: "Dán link URL nhạc MP3 trực tiếp (https://...)",
+            bmUrlPlaceholder: "Dán link YouTube hoặc URL MP3 trực tiếp...",
             bmSaveBtn: "Lưu",
-            bmHint: "Hỗ trợ URL MP3 / WAV / OGG / M4A tương thích HTML5 Audio. Để trống và nhấn Lưu để tắt nhạc nền.",
-            bgmPlaying: "Đang phát", bgmPaused: "Đã tạm dừng", bgmMuted: "Đã tắt nhạc", bgmTap: "Chạm để phát", bgmError: "URL không phát được"
+            bmHint: "Hỗ trợ cả link YouTube (youtu.be, youtube.com) và URL âm thanh trực tiếp (MP3 / WAV / OGG / M4A). Để trống và nhấn Lưu để tắt nhạc nền.",
+            bgmPlaying: "Đang phát", bgmPaused: "Đã tạm dừng", bgmMuted: "Đã tắt nhạc", bgmTap: "Chạm để phát", bgmError: "URL không phát được", bgmLoading: "Đang tải..."
         },
         en: {
             realtime: "Realtime sync:", title: "Shift Registration", employeeId: "Employee Identity", placeholder: "Example: AnCafe...", schedule: "Register Work Shift (This week)", confirmBtn: "Confirm Registration", managerBtn: "Access Management Area", secureAccess: "Secure Access", highPrivilege: "High Privilege System", dashboard: "DASHBOARD", lockSys: "Lock System", totalEmp: "Total Staff", totalShifts: "Registered Shifts", openShift: "Open Shift", lock: "Lock", cleanup: "Clean Up", designed: "Designed & Engineered by", rights: "All rights reserved.",
@@ -945,10 +959,10 @@
             recentActivity: "Realtime Registration Activity",
             regAtLabel: "Registered at", updAtLabel: "Updated at", tagNew: "New", tagUpdated: "Updated",
             bmAdminTitle: "Auto-Play Background Music",
-            bmUrlPlaceholder: "Paste direct MP3 audio URL (https://...)",
+            bmUrlPlaceholder: "Paste YouTube link or direct MP3 URL...",
             bmSaveBtn: "Save",
-            bmHint: "Supports HTML5 Audio compatible URLs (MP3 / WAV / OGG / M4A). Leave blank and Save to disable.",
-            bgmPlaying: "Playing", bgmPaused: "Paused", bgmMuted: "Muted", bgmTap: "Tap to play", bgmError: "Audio error"
+            bmHint: "Supports YouTube links (youtu.be, youtube.com) and direct audio URLs (MP3 / WAV / OGG / M4A). Leave blank and Save to disable.",
+            bgmPlaying: "Playing", bgmPaused: "Paused", bgmMuted: "Muted", bgmTap: "Tap to play", bgmError: "Audio error", bgmLoading: "Loading..."
         },
         zh: {
             realtime: "同步实时:", title: "排班注册", employeeId: "员工身份", placeholder: "示例：AnCafe...", schedule: "注册工作班次（本周）", confirmBtn: "确认注册", managerBtn: "访问管理区", secureAccess: "安全访问", highPrivilege: "高权限系统", dashboard: "仪表板", lockSys: "锁定系统", totalEmp: "总员工", totalShifts: "注册班次", openShift: "开放班次", lock: "锁定", cleanup: "清理", designed: "设计与工程 by", rights: "保留所有权利.",
@@ -961,10 +975,10 @@
             recentActivity: "实时注册动态",
             regAtLabel: "注册于", updAtLabel: "更新于", tagNew: "新增", tagUpdated: "已更新",
             bmAdminTitle: "自动播放背景音乐",
-            bmUrlPlaceholder: "粘贴直链 MP3 音频 URL (https://...)",
+            bmUrlPlaceholder: "粘贴 YouTube 链接或 MP3 直链...",
             bmSaveBtn: "保存",
-            bmHint: "支持 HTML5 Audio 音频链接 (MP3 / WAV / OGG / M4A)。留空保存可关闭背景音乐。",
-            bgmPlaying: "播放中", bgmPaused: "已暂停", bgmMuted: "已静音", bgmTap: "点击播放", bgmError: "链接无法播放"
+            bmHint: "支持 YouTube 链接 (youtu.be, youtube.com) 与直链音频 (MP3 / WAV / OGG / M4A)。留空保存可关闭背景音乐。",
+            bgmPlaying: "播放中", bgmPaused: "已暂停", bgmMuted: "已静音", bgmTap: "点击播放", bgmError: "链接无法播放", bgmLoading: "加载中..."
         },
         ko: {
             realtime: "실시간 동기화:", title: "근무 교대 등록", employeeId: "직원 신원", placeholder: "예: AnCafe...", schedule: "근무 교대 등록 (이번 주)", confirmBtn: "등록 확인", managerBtn: "관리 영역 접근", secureAccess: "보안 접근", highPrivilege: "고권한 시스템", dashboard: "대시보드", lockSys: "시스템 잠금", totalEmp: "총 직원", totalShifts: "등록된 교대", openShift: "교대 열기", lock: "잠금", cleanup: "정리", designed: "설계 및 엔지니어링 by", rights: "모든 권리 보유.",
@@ -977,10 +991,10 @@
             recentActivity: "실시간 등록 활동",
             regAtLabel: "등록 시간", updAtLabel: "수정 시간", tagNew: "신규", tagUpdated: "수정됨",
             bmAdminTitle: "자동 재생 배경 음악",
-            bmUrlPlaceholder: "MP3 오디오 직링크 URL 붙여넣기 (https://...)",
+            bmUrlPlaceholder: "YouTube 링크 또는 MP3 URL 붙여넣기...",
             bmSaveBtn: "저장",
-            bmHint: "HTML5 Audio 호환 URL(MP3 / WAV / OGG / M4A) 지원. 비워두고 저장하면 꺼집니다.",
-            bgmPlaying: "재생 중", bgmPaused: "일시정지", bgmMuted: "음소거", bgmTap: "터치하여 재생", bgmError: "재생 불가 URL"
+            bmHint: "YouTube 링크(youtu.be, youtube.com) 및 오디오 직링크(MP3 / WAV / OGG / M4A) 지원. 비워두고 저장하면 꺼집니다.",
+            bgmPlaying: "재생 중", bgmPaused: "일시정지", bgmMuted: "음소거", bgmTap: "터치하여 재생", bgmError: "재생 불가 URL", bgmLoading: "로딩 중..."
         },
         ja: {
             realtime: "リアルタイム同期:", title: "シフト登録", employeeId: "従業員ID", placeholder: "例：AnCafe...", schedule: "シフト登録（今週）", confirmBtn: "登録の確認", managerBtn: "管理エリアへのアクセス", secureAccess: "セキュアアクセス", highPrivilege: "高権限システム", dashboard: "ダッシュボード", lockSys: "システムロック", totalEmp: "総従業員", totalShifts: "登録済みシフト", openShift: "シフトを開く", lock: "ロック", cleanup: "クリーンアップ", designed: "設計とエンジニアリング by", rights: "全著作権所有.",
@@ -993,10 +1007,10 @@
             recentActivity: "リアルタイム登録履歴",
             regAtLabel: "登録日時", updAtLabel: "更新日時", tagNew: "新規", tagUpdated: "更新",
             bmAdminTitle: "自動再生BGM",
-            bmUrlPlaceholder: "MP3音声の直リンクURLを入力 (https://...)",
+            bmUrlPlaceholder: "YouTubeリンクまたはMP3 URLを入力...",
             bmSaveBtn: "保存",
-            bmHint: "HTML5 Audio対応URL (MP3 / WAV / OGG / M4A) をサポート。空欄で保存すると無効になります。",
-            bgmPlaying: "再生中", bgmPaused: "一時停止", bgmMuted: "ミュート", bgmTap: "タップして再生", bgmError: "再生不可URL"
+            bmHint: "YouTubeリンク (youtu.be, youtube.com) と音声URL (MP3 / WAV / OGG / M4A) をサポート。空欄で保存すると無効になります。",
+            bgmPlaying: "再生中", bgmPaused: "一時停止", bgmMuted: "ミュート", bgmTap: "タップして再生", bgmError: "再生不可URL", bgmLoading: "読み込み中..."
         }
     };
 
@@ -1372,7 +1386,7 @@
         }
     };
 
-    // --- 9.5. HỆ THỐNG NHẠC NỀN TỰ ĐỘNG PHÁT (SYNC FIREBASE RTDB) ---
+    // --- 9.5. HỆ THỐNG NHẠC NỀN TỰ ĐỘNG PHÁT (HỖ TRỢ YOUTUBE + MP3 TRỰC TIẾP) ---
     const bgAudio = document.getElementById("bgAudio");
     const bgmBar = document.getElementById("bgmBar");
     const bgmToggleBtn = document.getElementById("bgmToggleBtn");
@@ -1389,6 +1403,14 @@
     const bmCurrentHint = document.getElementById("bmCurrentHint");
 
     let currentBgmUrl = "";
+    let activeBgmMode = "none"; // "none" | "audio" | "youtube"
+    let currentYtId = "";
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytApiRequested = false;
+    let ytIsPlaying = false;
+    let ytPendingPlay = false;
+
     let bgmEnabled = localStorage.getItem("bgmEnabled") !== "false";
     let bgmUserPaused = false;
     let bgmHasError = false;
@@ -1399,7 +1421,7 @@
     bgAudio.volume = initialVol;
     bgmVolume.value = initialVol;
 
-    function isValidAudioUrl(url) {
+    function isValidHttpUrl(url) {
         if (!url) return false;
         try {
             const parsed = new URL(url);
@@ -1407,6 +1429,35 @@
         } catch {
             return false;
         }
+    }
+
+    function extractYouTubeId(url) {
+        if (!url) return null;
+        try {
+            const parsed = new URL(url);
+            const host = parsed.hostname.replace(/^www\./, "").replace(/^m\./, "");
+            if (host === "youtu.be") {
+                const id = parsed.pathname.split("/").filter(Boolean)[0];
+                return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+            }
+            if (host === "youtube.com" || host === "music.youtube.com" || host === "youtube-nocookie.com") {
+                const v = parsed.searchParams.get("v");
+                if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+                const parts = parsed.pathname.split("/").filter(Boolean);
+                if ((parts[0] === "embed" || parts[0] === "shorts" || parts[0] === "live") && parts[1] && /^[a-zA-Z0-9_-]{11}$/.test(parts[1])) {
+                    return parts[1];
+                }
+            }
+        } catch {
+            return null;
+        }
+        return null;
+    }
+
+    function isCurrentlyPlaying() {
+        if (activeBgmMode === "youtube") return ytIsPlaying;
+        if (activeBgmMode === "audio") return !bgAudio.paused && !bgAudio.ended;
+        return false;
     }
 
     function updateBgmUI() {
@@ -1417,7 +1468,7 @@
         bgmSoundOffIcon.classList.toggle("hidden", bgmEnabled);
         bgmToggleBtn.classList.toggle("active", bgmEnabled);
 
-        const isPlaying = !bgAudio.paused && !bgAudio.ended;
+        const isPlaying = isCurrentlyPlaying();
         bgmPlayIcon.classList.toggle("hidden", isPlaying);
         bgmPauseIcon.classList.toggle("hidden", !isPlaying);
         bgmPlayPauseBtn.classList.toggle("active", isPlaying);
@@ -1427,11 +1478,130 @@
         } else if (!bgmEnabled) {
             bgmStatusText.textContent = t("bgmMuted");
         } else if (isPlaying) {
-            bgmStatusText.textContent = t("bgmPlaying");
+            bgmStatusText.textContent = activeBgmMode === "youtube" ? `YouTube • ${t("bgmPlaying")}` : t("bgmPlaying");
         } else if (bgmAwaitingGesture) {
             bgmStatusText.textContent = t("bgmTap");
+        } else if (activeBgmMode === "youtube" && !ytReady) {
+            bgmStatusText.textContent = t("bgmLoading");
         } else {
             bgmStatusText.textContent = t("bgmPaused");
+        }
+    }
+
+    function ensureYouTubeApiLoaded() {
+        if (window.YT && window.YT.Player) {
+            initOrUpdateYouTubePlayer();
+            return;
+        }
+        if (ytApiRequested) return;
+        ytApiRequested = true;
+
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+            if (typeof prevReady === "function") prevReady();
+            initOrUpdateYouTubePlayer();
+        };
+
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        tag.async = true;
+        tag.onerror = () => {
+            bgmHasError = true;
+            updateBgmUI();
+            showToast("Không tải được trình phát YouTube.", "error");
+        };
+        document.head.appendChild(tag);
+    }
+
+    function initOrUpdateYouTubePlayer() {
+        if (!currentYtId || !(window.YT && window.YT.Player)) return;
+
+        if (ytPlayer && ytReady) {
+            try {
+                ytPlayer.setVolume(Math.round(parseFloat(bgmVolume.value) * 100));
+                if (bgmEnabled && !bgmUserPaused) {
+                    ytPlayer.unMute();
+                    ytPlayer.loadVideoById(currentYtId);
+                } else {
+                    ytPlayer.cueVideoById(currentYtId);
+                }
+            } catch (err) {
+                console.warn("YT update error:", err);
+            }
+            updateBgmUI();
+            return;
+        }
+
+        if (ytPlayer) return; // Đang khởi tạo, chờ onReady
+
+        ytPlayer = new window.YT.Player("ytPlayerEl", {
+            height: "1",
+            width: "1",
+            videoId: currentYtId,
+            playerVars: {
+                autoplay: 1,
+                controls: 0,
+                disablekb: 1,
+                fs: 0,
+                loop: 1,
+                playlist: currentYtId,
+                playsinline: 1,
+                rel: 0
+            },
+            events: {
+                onReady: (e) => {
+                    ytReady = true;
+                    e.target.setVolume(Math.round(parseFloat(bgmVolume.value) * 100));
+                    if (!bgmEnabled || bgmUserPaused) {
+                        e.target.mute();
+                        e.target.pauseVideo();
+                    } else {
+                        e.target.unMute();
+                        e.target.playVideo();
+                        ytPendingPlay = true;
+                        setTimeout(() => {
+                            if (activeBgmMode === "youtube" && !ytIsPlaying && bgmEnabled && !bgmUserPaused && !bgmHasError) {
+                                bgmAwaitingGesture = true;
+                                updateBgmUI();
+                            }
+                        }, 1500);
+                    }
+                    updateBgmUI();
+                },
+                onStateChange: (e) => {
+                    const S = window.YT.PlayerState;
+                    if (e.data === S.PLAYING) {
+                        ytIsPlaying = true;
+                        ytPendingPlay = false;
+                        bgmAwaitingGesture = false;
+                        bgmHasError = false;
+                    } else if (e.data === S.PAUSED) {
+                        ytIsPlaying = false;
+                    } else if (e.data === S.ENDED) {
+                        ytIsPlaying = false;
+                        if (bgmEnabled && !bgmUserPaused && activeBgmMode === "youtube") {
+                            e.target.seekTo(0);
+                            e.target.playVideo();
+                        }
+                    }
+                    updateBgmUI();
+                },
+                onError: () => {
+                    ytIsPlaying = false;
+                    bgmHasError = true;
+                    bgmAwaitingGesture = false;
+                    updateBgmUI();
+                    showToast("Video YouTube này không cho phép phát nhúng hoặc không tồn tại.", "warning");
+                }
+            }
+        });
+    }
+
+    function stopYouTubePlayback() {
+        ytIsPlaying = false;
+        ytPendingPlay = false;
+        if (ytPlayer && ytReady) {
+            try { ytPlayer.stopVideo(); } catch {}
         }
     }
 
@@ -1440,25 +1610,55 @@
             updateBgmUI();
             return;
         }
-        const playPromise = bgAudio.play();
-        if (playPromise && typeof playPromise.then === "function") {
-            playPromise.then(() => {
-                bgmAwaitingGesture = false;
-                bgmHasError = false;
-                updateBgmUI();
-            }).catch((err) => {
-                if (err && err.name === "NotAllowedError") {
-                    bgmAwaitingGesture = true;
-                    updateBgmUI();
-                } else {
-                    bgmHasError = true;
-                    updateBgmUI();
-                    if (!silent) {
-                        showToast("Không thể phát nhạc từ URL này. Vui lòng kiểm tra lại link trực tiếp.", "error");
-                    }
+
+        if (activeBgmMode === "youtube") {
+            if (ytPlayer && ytReady) {
+                try {
+                    ytPlayer.unMute();
+                    ytPlayer.setVolume(Math.round(parseFloat(bgmVolume.value) * 100));
+                    ytPlayer.playVideo();
+                    bgmAwaitingGesture = false;
+                } catch (err) {
+                    console.warn("YT play failed:", err);
                 }
-            });
+            } else {
+                ensureYouTubeApiLoaded();
+            }
+            updateBgmUI();
+            return;
         }
+
+        if (activeBgmMode === "audio") {
+            const playPromise = bgAudio.play();
+            if (playPromise && typeof playPromise.then === "function") {
+                playPromise.then(() => {
+                    bgmAwaitingGesture = false;
+                    bgmHasError = false;
+                    updateBgmUI();
+                }).catch((err) => {
+                    if (err && err.name === "NotAllowedError") {
+                        bgmAwaitingGesture = true;
+                        updateBgmUI();
+                    } else {
+                        bgmHasError = true;
+                        updateBgmUI();
+                        if (!silent) {
+                            showToast("Không thể phát nhạc từ URL này. Vui lòng kiểm tra lại link trực tiếp.", "error");
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    function pauseBgm() {
+        if (activeBgmMode === "youtube" && ytPlayer && ytReady) {
+            try { ytPlayer.pauseVideo(); } catch {}
+            ytIsPlaying = false;
+        } else {
+            bgAudio.pause();
+        }
+        updateBgmUI();
     }
 
     // Tự động phát lại khi người dùng có tương tác đầu tiên (nếu trình duyệt chặn autoplay ban đầu)
@@ -1473,13 +1673,14 @@
     bgAudio.addEventListener("play", updateBgmUI);
     bgAudio.addEventListener("pause", updateBgmUI);
     bgAudio.addEventListener("error", () => {
-        if (!currentBgmUrl) return;
+        if (activeBgmMode !== "audio" || !currentBgmUrl) return;
         bgmHasError = true;
         bgmAwaitingGesture = false;
         updateBgmUI();
         showToast("Link nhạc nền không hợp lệ hoặc không thể phát trên trình duyệt.", "warning");
     });
     bgAudio.addEventListener("canplay", () => {
+        if (activeBgmMode !== "audio") return;
         bgmHasError = false;
         updateBgmUI();
     });
@@ -1490,9 +1691,12 @@
         bgmEnabled = !bgmEnabled;
         localStorage.setItem("bgmEnabled", String(bgmEnabled));
         bgAudio.muted = !bgmEnabled;
+        if (ytPlayer && ytReady) {
+            try { bgmEnabled ? ytPlayer.unMute() : ytPlayer.mute(); } catch {}
+        }
         if (!bgmEnabled) {
-            bgAudio.pause();
             bgmAwaitingGesture = false;
+            pauseBgm();
         } else {
             bgmUserPaused = false;
             tryPlayBgm(false);
@@ -1504,17 +1708,17 @@
     bgmPlayPauseBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         if (!currentBgmUrl) return;
-        if (bgAudio.paused) {
+        if (!isCurrentlyPlaying()) {
             bgmEnabled = true;
-            bgAudio.muted = false;
             bgmUserPaused = false;
             bgmHasError = false;
+            bgAudio.muted = false;
             localStorage.setItem("bgmEnabled", "true");
             tryPlayBgm(false);
         } else {
             bgmUserPaused = true;
             bgmAwaitingGesture = false;
-            bgAudio.pause();
+            pauseBgm();
         }
         updateBgmUI();
     });
@@ -1524,9 +1728,13 @@
         e.stopPropagation();
         const vol = parseFloat(bgmVolume.value);
         bgAudio.volume = vol;
+        if (ytPlayer && ytReady) {
+            try { ytPlayer.setVolume(Math.round(vol * 100)); } catch {}
+        }
         localStorage.setItem("bgmVolume", String(vol));
-        if (vol > 0 && bgAudio.muted) {
+        if (vol > 0 && (!bgmEnabled || bgAudio.muted)) {
             bgAudio.muted = false;
+            if (ytPlayer && ytReady) { try { ytPlayer.unMute(); } catch {} }
             bgmEnabled = true;
             localStorage.setItem("bgmEnabled", "true");
             updateBgmUI();
@@ -1549,27 +1757,48 @@
 
         if (!url) {
             currentBgmUrl = "";
+            currentYtId = "";
+            activeBgmMode = "none";
             bgmHasError = false;
             bgmAwaitingGesture = false;
             bgAudio.pause();
             bgAudio.removeAttribute("src");
             bgAudio.load();
+            stopYouTubePlayback();
             updateBgmUI();
             return;
         }
 
-        if (!isValidAudioUrl(url)) {
+        if (!isValidHttpUrl(url)) {
             currentBgmUrl = "";
+            activeBgmMode = "none";
             bgmHasError = true;
             bgAudio.pause();
+            stopYouTubePlayback();
             updateBgmUI();
             return;
         }
 
-        if (url !== currentBgmUrl) {
-            currentBgmUrl = url;
-            bgmHasError = false;
-            bgmUserPaused = false;
+        if (url === currentBgmUrl) return;
+
+        currentBgmUrl = url;
+        bgmHasError = false;
+        bgmUserPaused = false;
+        bgmAwaitingGesture = false;
+
+        const ytId = extractYouTubeId(url);
+        if (ytId) {
+            activeBgmMode = "youtube";
+            currentYtId = ytId;
+            bgAudio.pause();
+            bgAudio.removeAttribute("src");
+            bgAudio.load();
+            updateBgmUI();
+            ensureYouTubeApiLoaded();
+        } else {
+            activeBgmMode = "audio";
+            currentYtId = "";
+            stopYouTubePlayback();
             bgAudio.src = url;
             bgAudio.muted = !bgmEnabled;
             bgAudio.load();
@@ -1584,7 +1813,7 @@
     saveBgMusicBtn.addEventListener("click", async () => {
         const rawUrl = bgMusicUrlInput.value.trim();
 
-        if (rawUrl && !isValidAudioUrl(rawUrl)) {
+        if (rawUrl && !isValidHttpUrl(rawUrl)) {
             return showToast("URL không hợp lệ. Vui lòng nhập link bắt đầu bằng http:// hoặc https://", "warning");
         }
 
