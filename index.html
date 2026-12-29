@@ -135,7 +135,6 @@
         .ancafe-link:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 25px var(--primary-glow); }
         .ancafe-link:active { transform: translateY(0) scale(0.95); }
 
-        /* Typewriter Effect CSS */
         .slogan-container {
             display: flex; justify-content: center; align-items: center;
             min-height: 24px; width: 100%; margin-bottom: 4px;
@@ -162,7 +161,6 @@
             background: var(--bg-glass-heavy); border: 1px solid var(--border-glass);
             box-shadow: var(--shadow-soft); text-align: center;
         }
-        
         .status-panel::after {
             content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
@@ -282,7 +280,6 @@
         .stat-label { font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1.5px; position: relative; z-index: 2; }
         .bento-icon { position: absolute; top: 50%; right: -10px; transform: translateY(-50%) scale(3.5); color: var(--primary); opacity: 0.05; pointer-events: none; z-index: 1; }
 
-        /* Action dock cập nhật thành 3 cột cân đối sau khi xóa nút Xuất File */
         .action-dock { background: rgba(0, 0, 0, 0.2); padding: 12px; border-radius: 28px; border: 1px solid var(--border-glass); box-shadow: inset 0 4px 15px rgba(0,0,0,0.3); display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
         .dock-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px 8px; border-radius: 20px; background: var(--bg-glass); color: var(--text-main); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; border: 1px solid transparent; position: relative; overflow: hidden; text-align: center; }
         .dock-btn::before { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 3px; border-radius: 3px; background: currentColor; opacity: 0; transition: 0.3s; }
@@ -320,7 +317,7 @@
         .skeleton { background: linear-gradient(90deg, var(--input-bg) 25%, var(--border-glass) 50%, var(--input-bg) 75%); background-size: 200% 100%; animation: skeletonLoad 1.5s infinite; border-radius: 8px; }
         @keyframes skeletonLoad { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-        footer { text-align: center; padding: 30px 0 40px; font-size: 13px; color: var(--text-muted); font-weight: 500; z-index: 10; position: relative; line-height: 1.6; letter-spacing: 0.3px; }
+        footer { text-align: center; padding: 30px 0 96px; font-size: 13px; color: var(--text-muted); font-weight: 500; z-index: 10; position: relative; line-height: 1.6; letter-spacing: 0.3px; }
         footer strong { color: var(--primary); font-weight: 800; }
         footer span.pro-text { color: var(--primary); font-weight: 700; }
 
@@ -464,9 +461,9 @@
         }
 
         /* =========================================================
-        12. DASHBOARD MUSIC PLAYER (GLASSMORPHISM)
+        12. ADMIN BACKGROUND MUSIC SETTINGS (URL ONLY)
         ========================================================= */
-        .music-player-card {
+        .bg-music-admin-card {
             background: linear-gradient(145deg, var(--bg-glass-heavy) 0%, rgba(99, 102, 241, 0.06) 100%);
             border: 1px solid var(--border-glass);
             border-radius: 24px;
@@ -475,322 +472,159 @@
             box-shadow: var(--shadow-soft);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            position: relative;
-            overflow: hidden;
         }
-        .music-player-card.disabled-mode {
-            opacity: 0.72;
-        }
-        .mp-header {
+        .bm-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
         }
-        .mp-title-group {
+        .bm-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+        .bm-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+        .bm-url-input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border-glass);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 13.5px !important;
+            font-weight: 600;
+            outline: none;
+            transition: 0.2s;
+        }
+        .bm-url-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        .bm-save-btn {
+            padding: 12px 20px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            color: #fff;
+            font-family: inherit;
+            font-size: 13px !important;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 6px 16px -4px var(--primary-glow);
+            transition: 0.2s;
+        }
+        .bm-save-btn:active { transform: scale(0.95); }
+        .bm-save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .bm-hint {
+            margin-top: 8px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* =========================================================
+        13. FLOATING BACKGROUND MUSIC CONTROLLER (STAFF & GLOBAL)
+        ========================================================= */
+        .bgm-bar {
+            position: fixed;
+            bottom: max(16px, env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 900;
             display: flex;
             align-items: center;
             gap: 10px;
-            min-width: 0;
-            flex: 1;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--bg-glass-heavy);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-card), 0 0 0 1px inset rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            max-width: calc(100vw - 24px);
         }
-        .mp-disc {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            background: var(--primary-light);
-            border: 1px solid rgba(239, 68, 68, 0.35);
-            color: var(--primary);
+        .bgm-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-glass);
+            background: var(--bg-glass);
+            color: var(--text-main);
             display: flex;
             align-items: center;
             justify-content: center;
+            cursor: pointer;
             flex-shrink: 0;
+            transition: 0.2s;
         }
-        .mp-disc.playing svg {
-            animation: spinSlow 4s linear infinite;
+        .bgm-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .bgm-btn:active { transform: scale(0.92); }
+        .bgm-btn.active {
+            background: var(--primary-light);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: var(--primary);
         }
-        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .mp-meta {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-        .mp-track-name {
-            font-size: 13.5px;
-            font-weight: 800;
-            color: var(--text-main);
+        .bgm-status-text {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            max-width: 110px;
         }
-        .mp-status {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-        .mp-header-actions {
+        .bgm-vol-wrap {
             display: flex;
             align-items: center;
             gap: 6px;
+            width: 82px;
+            flex-shrink: 0;
         }
-        .mp-chip-btn {
-            background: var(--bg-glass);
-            border: 1px solid var(--border-glass);
-            color: var(--text-muted);
-            padding: 6px 10px;
-            border-radius: 10px;
-            font-size: 11px !important;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .mp-chip-btn.active {
-            background: var(--success-bg);
-            color: var(--success);
-            border-color: rgba(16, 185, 129, 0.4);
-        }
-        .mp-chip-btn:hover { color: var(--text-main); }
-
-        .mp-progress-wrap {
-            margin-bottom: 12px;
-        }
-        .mp-range {
+        .bgm-range {
             -webkit-appearance: none;
             appearance: none;
             width: 100%;
-            height: 5px;
+            height: 4px;
             border-radius: 999px;
             background: var(--border-glass);
             outline: none;
             cursor: pointer;
         }
-        .mp-range::-webkit-slider-thumb {
+        .bgm-range::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 14px;
-            height: 14px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             background: var(--primary);
-            box-shadow: 0 0 8px var(--primary-glow);
+            box-shadow: 0 0 6px var(--primary-glow);
             cursor: pointer;
         }
-        .mp-range::-moz-range-thumb {
-            width: 14px;
-            height: 14px;
+        .bgm-range::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             background: var(--primary);
             border: none;
-            box-shadow: 0 0 8px var(--primary-glow);
+            box-shadow: 0 0 6px var(--primary-glow);
             cursor: pointer;
-        }
-        .mp-time-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 10.5px;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-            margin-top: 5px;
-        }
-
-        .mp-controls-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .mp-transport {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .mp-icon-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 12px;
-            border: 1px solid var(--border-glass);
-            background: var(--bg-glass);
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .mp-icon-btn:hover { border-color: var(--primary); color: var(--primary); }
-        .mp-icon-btn:active { transform: scale(0.92); }
-        .mp-icon-btn.play-main {
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
-            color: #fff;
-            border: none;
-            box-shadow: 0 6px 16px -4px var(--primary-glow);
-        }
-        .mp-icon-btn.play-main:hover { color: #fff; }
-        .mp-icon-btn.active {
-            background: var(--primary-light);
-            color: var(--primary);
-            border-color: rgba(239, 68, 68, 0.45);
-        }
-
-        .mp-volume-wrap {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex: 1;
-            min-width: 110px;
-            max-width: 180px;
-            color: var(--text-muted);
-        }
-
-        .mp-drawer {
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px dashed var(--border-glass);
-        }
-        .mp-add-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .mp-input {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border-glass);
-            background: var(--input-bg);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 13px !important;
-            font-weight: 600;
-            outline: none;
-        }
-        .mp-input:focus { border-color: var(--primary); }
-        .mp-add-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-        .mp-small-btn {
-            flex: 1;
-            min-width: 120px;
-            padding: 9px 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border-glass);
-            background: var(--bg-glass);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 12px !important;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: 0.2s;
-        }
-        .mp-small-btn.primary {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-        .mp-small-btn:hover { transform: translateY(-1px); }
-        .mp-small-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-        .mp-playlist {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            max-height: 170px;
-            overflow-y: auto;
-        }
-        .mp-playlist::-webkit-scrollbar { width: 4px; }
-        .mp-playlist::-webkit-scrollbar-thumb { background: var(--border-glass); border-radius: 999px; }
-        .mp-track-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px 10px;
-            border-radius: 12px;
-            background: var(--input-bg);
-            border: 1px solid var(--border-glass);
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .mp-track-item:hover { border-color: var(--primary); }
-        .mp-track-item.active {
-            background: var(--primary-light);
-            border-color: rgba(239, 68, 68, 0.45);
-        }
-        .mp-track-info {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-            flex: 1;
-        }
-        .mp-track-index {
-            font-size: 11px;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 800;
-            color: var(--text-muted);
-            width: 18px;
-            flex-shrink: 0;
-        }
-        .mp-track-item.active .mp-track-index { color: var(--primary); }
-        .mp-track-title {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .mp-track-badge {
-            font-size: 9px;
-            font-weight: 800;
-            padding: 2px 5px;
-            border-radius: 5px;
-            background: var(--border-glass);
-            color: var(--text-muted);
-            text-transform: uppercase;
-            flex-shrink: 0;
-        }
-        .mp-track-btns {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-shrink: 0;
-        }
-        .mp-mini-btn {
-            width: 26px;
-            height: 26px;
-            border-radius: 8px;
-            border: 1px solid transparent;
-            background: transparent;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .mp-mini-btn:hover { background: var(--bg-glass-heavy); color: var(--text-main); }
-        .mp-mini-btn.danger:hover { color: var(--danger); background: var(--danger-bg); }
-        .mp-upload-status {
-            font-size: 11.5px;
-            color: var(--info);
-            font-weight: 700;
-            margin-bottom: 8px;
         }
 
         @media (max-width: 600px) {
@@ -804,8 +638,9 @@
             .toast-container { left: 16px; right: 16px; align-items: center; }
             .toast { width: 100%; transform: translateY(-100px); }
             .toast.show { transform: translateY(0); }
-            .mp-add-grid { grid-template-columns: 1fr; }
-            .mp-volume-wrap { max-width: 100%; }
+            .bm-input-row { flex-direction: column; }
+            .bgm-status-text { display: none; }
+            .bgm-vol-wrap { width: 74px; }
         }
     </style>
 </head>
@@ -976,7 +811,6 @@
                 </div>
             </div>
 
-            <!-- Action Dock: 3 nút cân đối (đã xóa hoàn toàn Xuất File) -->
             <div class="action-dock">
                 <div class="dock-btn success" id="unlockBtn">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg> 
@@ -992,74 +826,26 @@
                 </div>
             </div>
 
-            <!-- Trình phát nhạc riêng cho Dashboard quản lý -->
-            <section class="music-player-card" id="musicPlayerCard">
-                <div class="mp-header">
-                    <div class="mp-title-group">
-                        <div class="mp-disc" id="mpDisc">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
-                        </div>
-                        <div class="mp-meta">
-                            <span class="mp-track-name" id="mpTrackName" data-i18n="mpNoTrack">Chưa có bài hát</span>
-                            <span class="mp-status" id="mpStatus" data-i18n="mpPaused">Sẵn sàng phát</span>
-                        </div>
+            <!-- Cài đặt URL nhạc nền tự động phát (Đồng bộ Firebase Realtime Database) -->
+            <section class="bg-music-admin-card" id="bgMusicAdminCard">
+                <div class="bm-header">
+                    <div class="bm-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18V5l12-2v13"></path>
+                            <circle cx="6" cy="18" r="3"></circle>
+                            <circle cx="18" cy="16" r="3"></circle>
+                        </svg>
+                        <span data-i18n="bmAdminTitle">Nhạc Nền Tự Động Phát</span>
                     </div>
-                    <div class="mp-header-actions">
-                        <button type="button" class="mp-chip-btn active" id="mpPowerBtn" title="Bật/Tắt trình phát nhạc">ON</button>
-                        <button type="button" class="mp-chip-btn" id="mpToggleDrawerBtn" data-i18n="mpPlaylistBtn">Playlist</button>
-                    </div>
+                    <span class="live-badge" id="bmSyncBadge"><span class="dot"></span>SYNC</span>
                 </div>
-
-                <div class="mp-progress-wrap">
-                    <input type="range" id="mpProgress" class="mp-range" min="0" max="100" value="0" step="0.1">
-                    <div class="mp-time-row">
-                        <span id="mpCurrentTime">00:00</span>
-                        <span id="mpDuration">00:00</span>
-                    </div>
+                <div class="bm-input-row">
+                    <input type="text" id="bgMusicUrlInput" class="bm-url-input" placeholder="Dán link URL nhạc MP3 trực tiếp (https://...)" data-i18n-placeholder="bmUrlPlaceholder" autocomplete="off">
+                    <button type="button" id="saveBgMusicBtn" class="bm-save-btn" data-i18n="bmSaveBtn">Lưu</button>
                 </div>
-
-                <div class="mp-controls-row">
-                    <div class="mp-transport">
-                        <button type="button" class="mp-icon-btn" id="mpPrevBtn" title="Bài trước">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
-                        </button>
-                        <button type="button" class="mp-icon-btn play-main" id="mpPlayPauseBtn" title="Phát / Tạm dừng">
-                            <svg id="mpPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                            <svg id="mpPauseIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-                        </button>
-                        <button type="button" class="mp-icon-btn" id="mpNextBtn" title="Bài tiếp">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
-                        </button>
-                        <button type="button" class="mp-icon-btn" id="mpRepeatBtn" title="Lặp lại bài hát">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-                        </button>
-                    </div>
-
-                    <div class="mp-volume-wrap">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                        <input type="range" id="mpVolume" class="mp-range" min="0" max="1" step="0.01" value="0.7">
-                    </div>
+                <div class="bm-hint" id="bmCurrentHint" data-i18n="bmHint">
+                    Hỗ trợ URL MP3 / WAV / OGG / M4A tương thích HTML5 Audio. Để trống và nhấn Lưu để tắt nhạc nền.
                 </div>
-
-                <div class="mp-drawer hidden" id="mpDrawer">
-                    <div id="mpUploadStatus" class="mp-upload-status hidden"></div>
-                    <div class="mp-add-grid">
-                        <input type="text" id="mpUrlTitleInput" class="mp-input" placeholder="Tên bài hát..." data-i18n-placeholder="mpTitlePlaceholder">
-                        <input type="text" id="mpUrlInput" class="mp-input" placeholder="https://... (URL MP3 trực tiếp)" data-i18n-placeholder="mpUrlPlaceholder">
-                    </div>
-                    <div class="mp-add-actions">
-                        <button type="button" class="mp-small-btn primary" id="mpAddUrlBtn" data-i18n="mpAddUrlBtn">+ Thêm URL</button>
-                        <button type="button" class="mp-small-btn" id="mpUploadTriggerBtn" data-i18n="mpUploadBtn">↑ Tải MP3 lên</button>
-                        <input type="file" id="mpFileInput" accept=".mp3,audio/mpeg,audio/mp3" class="hidden">
-                    </div>
-                    <div class="mp-playlist" id="mpPlaylist">
-                        <div class="activity-empty" data-i18n="mpEmptyList">Chưa có bài hát nào trong danh sách.</div>
-                    </div>
-                </div>
-                <audio id="adminAudio" preload="metadata"></audio>
             </section>
 
             <!-- Lịch sử đăng ký / cập nhật realtime -->
@@ -1084,6 +870,34 @@
         </div>
     </main>
 </div>
+
+<!-- Thanh điều khiển nhạc nền nhỏ gọn (tự ẩn khi chưa có URL nhạc) -->
+<div class="bgm-bar hidden" id="bgmBar" role="region" aria-label="Điều khiển nhạc nền">
+    <button type="button" class="bgm-btn" id="bgmToggleBtn" title="Bật / Tắt nhạc" aria-label="Bật hoặc tắt nhạc">
+        <svg id="bgmSoundOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="bgmSoundOffIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <button type="button" class="bgm-btn active" id="bgmPlayPauseBtn" title="Tạm dừng / Tiếp tục" aria-label="Tạm dừng hoặc tiếp tục phát nhạc">
+        <svg id="bgmPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <svg id="bgmPauseIcon" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+    </button>
+
+    <span class="bgm-status-text" id="bgmStatusText">Nhạc nền</span>
+
+    <div class="bgm-vol-wrap">
+        <input type="range" id="bgmVolume" class="bgm-range" min="0" max="1" step="0.01" value="0.5" aria-label="Âm lượng nhạc nền">
+    </div>
+</div>
+<audio id="bgAudio" loop preload="auto"></audio>
 
 <footer>
     ©2026 DangTung<span class="pro-text">Pro</span> Enterprise.<br>
@@ -1114,9 +928,11 @@
             dayTitle: "Ngày", listTitle: "Danh sách nhân sự đăng ký",
             recentActivity: "Hoạt Động Đăng Ký Realtime",
             regAtLabel: "Đăng ký lúc", updAtLabel: "Cập nhật lúc", tagNew: "Mới", tagUpdated: "Cập nhật",
-            mpNoTrack: "Chưa có bài hát", mpPaused: "Sẵn sàng phát", mpPlaying: "Đang phát", mpDisabled: "Đã tắt nhạc", mpLoading: "Đang tải...", mpError: "Không phát được tệp",
-            mpPlaylistBtn: "Playlist", mpTitlePlaceholder: "Tên bài hát...", mpUrlPlaceholder: "https://... (URL MP3 trực tiếp)",
-            mpAddUrlBtn: "+ Thêm URL", mpUploadBtn: "↑ Tải MP3 lên", mpEmptyList: "Chưa có bài hát nào trong danh sách."
+            bmAdminTitle: "Nhạc Nền Tự Động Phát",
+            bmUrlPlaceholder: "Dán link URL nhạc MP3 trực tiếp (https://...)",
+            bmSaveBtn: "Lưu",
+            bmHint: "Hỗ trợ URL MP3 / WAV / OGG / M4A tương thích HTML5 Audio. Để trống và nhấn Lưu để tắt nhạc nền.",
+            bgmPlaying: "Đang phát", bgmPaused: "Đã tạm dừng", bgmMuted: "Đã tắt nhạc", bgmTap: "Chạm để phát", bgmError: "URL không phát được"
         },
         en: {
             realtime: "Realtime sync:", title: "Shift Registration", employeeId: "Employee Identity", placeholder: "Example: AnCafe...", schedule: "Register Work Shift (This week)", confirmBtn: "Confirm Registration", managerBtn: "Access Management Area", secureAccess: "Secure Access", highPrivilege: "High Privilege System", dashboard: "DASHBOARD", lockSys: "Lock System", totalEmp: "Total Staff", totalShifts: "Registered Shifts", openShift: "Open Shift", lock: "Lock", cleanup: "Clean Up", designed: "Designed & Engineered by", rights: "All rights reserved.",
@@ -1128,9 +944,11 @@
             dayTitle: "Date", listTitle: "Registered Staff",
             recentActivity: "Realtime Registration Activity",
             regAtLabel: "Registered at", updAtLabel: "Updated at", tagNew: "New", tagUpdated: "Updated",
-            mpNoTrack: "No track", mpPaused: "Ready to play", mpPlaying: "Playing", mpDisabled: "Music off", mpLoading: "Loading...", mpError: "Cannot play audio",
-            mpPlaylistBtn: "Playlist", mpTitlePlaceholder: "Track title...", mpUrlPlaceholder: "https://... (Direct MP3 URL)",
-            mpAddUrlBtn: "+ Add URL", mpUploadBtn: "↑ Upload MP3", mpEmptyList: "No tracks in playlist yet."
+            bmAdminTitle: "Auto-Play Background Music",
+            bmUrlPlaceholder: "Paste direct MP3 audio URL (https://...)",
+            bmSaveBtn: "Save",
+            bmHint: "Supports HTML5 Audio compatible URLs (MP3 / WAV / OGG / M4A). Leave blank and Save to disable.",
+            bgmPlaying: "Playing", bgmPaused: "Paused", bgmMuted: "Muted", bgmTap: "Tap to play", bgmError: "Audio error"
         },
         zh: {
             realtime: "同步实时:", title: "排班注册", employeeId: "员工身份", placeholder: "示例：AnCafe...", schedule: "注册工作班次（本周）", confirmBtn: "确认注册", managerBtn: "访问管理区", secureAccess: "安全访问", highPrivilege: "高权限系统", dashboard: "仪表板", lockSys: "锁定系统", totalEmp: "总员工", totalShifts: "注册班次", openShift: "开放班次", lock: "锁定", cleanup: "清理", designed: "设计与工程 by", rights: "保留所有权利.",
@@ -1142,9 +960,11 @@
             dayTitle: "日期", listTitle: "员工名单",
             recentActivity: "实时注册动态",
             regAtLabel: "注册于", updAtLabel: "更新于", tagNew: "新增", tagUpdated: "已更新",
-            mpNoTrack: "暂无歌曲", mpPaused: "准备播放", mpPlaying: "正在播放", mpDisabled: "已关闭音乐", mpLoading: "加载中...", mpError: "无法播放音频",
-            mpPlaylistBtn: "播放列表", mpTitlePlaceholder: "歌曲名称...", mpUrlPlaceholder: "https://... (MP3直链)",
-            mpAddUrlBtn: "+ 添加链接", mpUploadBtn: "↑ 上传 MP3", mpEmptyList: "播放列表暂无歌曲。"
+            bmAdminTitle: "自动播放背景音乐",
+            bmUrlPlaceholder: "粘贴直链 MP3 音频 URL (https://...)",
+            bmSaveBtn: "保存",
+            bmHint: "支持 HTML5 Audio 音频链接 (MP3 / WAV / OGG / M4A)。留空保存可关闭背景音乐。",
+            bgmPlaying: "播放中", bgmPaused: "已暂停", bgmMuted: "已静音", bgmTap: "点击播放", bgmError: "链接无法播放"
         },
         ko: {
             realtime: "실시간 동기화:", title: "근무 교대 등록", employeeId: "직원 신원", placeholder: "예: AnCafe...", schedule: "근무 교대 등록 (이번 주)", confirmBtn: "등록 확인", managerBtn: "관리 영역 접근", secureAccess: "보안 접근", highPrivilege: "고권한 시스템", dashboard: "대시보드", lockSys: "시스템 잠금", totalEmp: "총 직원", totalShifts: "등록된 교대", openShift: "교대 열기", lock: "잠금", cleanup: "정리", designed: "설계 및 엔지니어링 by", rights: "모든 권리 보유.",
@@ -1156,9 +976,11 @@
             dayTitle: "날짜", listTitle: "직원 명단",
             recentActivity: "실시간 등록 활동",
             regAtLabel: "등록 시간", updAtLabel: "수정 시간", tagNew: "신규", tagUpdated: "수정됨",
-            mpNoTrack: "트랙 없음", mpPaused: "재생 준비", mpPlaying: "재생 중", mpDisabled: "음악 꺼짐", mpLoading: "불러오는 중...", mpError: "재생할 수 없음",
-            mpPlaylistBtn: "재생목록", mpTitlePlaceholder: "곡 제목...", mpUrlPlaceholder: "https://... (MP3 URL)",
-            mpAddUrlBtn: "+ URL 추가", mpUploadBtn: "↑ MP3 업로드", mpEmptyList: "재생목록이 비어 있습니다."
+            bmAdminTitle: "자동 재생 배경 음악",
+            bmUrlPlaceholder: "MP3 오디오 직링크 URL 붙여넣기 (https://...)",
+            bmSaveBtn: "저장",
+            bmHint: "HTML5 Audio 호환 URL(MP3 / WAV / OGG / M4A) 지원. 비워두고 저장하면 꺼집니다.",
+            bgmPlaying: "재생 중", bgmPaused: "일시정지", bgmMuted: "음소거", bgmTap: "터치하여 재생", bgmError: "재생 불가 URL"
         },
         ja: {
             realtime: "リアルタイム同期:", title: "シフト登録", employeeId: "従業員ID", placeholder: "例：AnCafe...", schedule: "シフト登録（今週）", confirmBtn: "登録の確認", managerBtn: "管理エリアへのアクセス", secureAccess: "セキュアアクセス", highPrivilege: "高権限システム", dashboard: "ダッシュボード", lockSys: "システムロック", totalEmp: "総従業員", totalShifts: "登録済みシフト", openShift: "シフトを開く", lock: "ロック", cleanup: "クリーンアップ", designed: "設計とエンジニアリング by", rights: "全著作権所有.",
@@ -1170,9 +992,11 @@
             dayTitle: "日付", listTitle: "スタッフリスト",
             recentActivity: "リアルタイム登録履歴",
             regAtLabel: "登録日時", updAtLabel: "更新日時", tagNew: "新規", tagUpdated: "更新",
-            mpNoTrack: "曲がありません", mpPaused: "再生準備完了", mpPlaying: "再生中", mpDisabled: "音楽オフ", mpLoading: "読み込み中...", mpError: "再生できません",
-            mpPlaylistBtn: "プレイリスト", mpTitlePlaceholder: "曲名...", mpUrlPlaceholder: "https://... (MP3直リンク)",
-            mpAddUrlBtn: "+ URL追加", mpUploadBtn: "↑ MP3アップロード", mpEmptyList: "プレイリストは空です。"
+            bmAdminTitle: "自動再生BGM",
+            bmUrlPlaceholder: "MP3音声の直リンクURLを入力 (https://...)",
+            bmSaveBtn: "保存",
+            bmHint: "HTML5 Audio対応URL (MP3 / WAV / OGG / M4A) をサポート。空欄で保存すると無効になります。",
+            bgmPlaying: "再生中", bgmPaused: "一時停止", bgmMuted: "ミュート", bgmTap: "タップして再生", bgmError: "再生不可URL"
         }
     };
 
@@ -1200,8 +1024,7 @@
         });
 
         updateStatusUI();
-        updateMusicStatusText();
-        renderPlaylistUI();
+        updateBgmUI();
         if (!document.getElementById("adminPanel").classList.contains("hidden") && latestAdminData !== null) {
             renderAdminData(latestAdminData);
         }
@@ -1211,20 +1034,16 @@
         currentLang = e.target.value; localStorage.setItem('lang', currentLang); updateLanguageUI();
     });
 
-    // --- 1. FIREBASE INITIALIZATION (RTDB + STORAGE) ---
+    // --- 1. FIREBASE INITIALIZATION ---
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-    import { getDatabase, ref, set, get, push, update, remove, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
-    import { getStorage, ref as sRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-storage.js";
+    import { getDatabase, ref, set, get, remove, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyCK6yfVr9VBMGwhbvYMXkJqMoRjo4Om2LM",
-        databaseURL: "https://an-quy-default-rtdb.asia-southeast1.firebasedatabase.app",
-        // CẤU HÌNH FIREBASE STORAGE: thay bằng storageBucket thực tế từ Firebase Console nếu khác
-        storageBucket: "an-quy.firebasestorage.app"
+        databaseURL: "https://an-quy-default-rtdb.asia-southeast1.firebasedatabase.app"
     };
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    const storage = getStorage(app);
 
     // --- 2. HỆ THỐNG CẤU HÌNH BIẾN & HÀM THỜI GIAN VIỆT NAM (UTC+7) ---
     const DAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
@@ -1387,7 +1206,7 @@
     closeSupportBtn.addEventListener('click', () => { supportModal.classList.add('hidden'); });
     supportModal.addEventListener('click', (e) => { if(e.target === supportModal) supportModal.classList.add('hidden'); });
 
-    // --- 7. TẠO LƯỚI ĐĂNG KÝ CA LÀM (CUSTOM DROPDOWN UI MỚI) ---
+    // --- 7. TẠO LƯỚI ĐĂNG KÝ CA LÀM ---
     const form = document.getElementById("form");
     DAYS.forEach(dayName => {
         const fullDayName = t('dayFullName_' + dayName); const shortDayName = t('dayShort_' + dayName); const offText = t('off');
@@ -1489,7 +1308,7 @@
         }
     }
 
-    // --- 9. XỬ LÝ SỰ KIỆN GỬI FORM LÊN FIREBASE (LƯU REALTIME TIMESTAMP UTC+7) ---
+    // --- 9. XỬ LÝ SỰ KIỆN GỬI FORM LÊN FIREBASE (REALTIME TIMESTAMP UTC+7) ---
     document.getElementById("submitBtn").onclick = async () => {
         const nameInput = document.getElementById("name"); const employeeName = nameInput.value.trim();
         if(!employeeName) { nameInput.focus(); return showToast(t('placeholder'), "warning"); }
@@ -1515,7 +1334,6 @@
             const vnNow = formatVNDateTime(nowMs);
             const existingData = isOverwrite ? (snapshot.val() || {}) : {};
 
-            // Giữ nguyên thời điểm đăng ký ban đầu nếu ghi đè
             const registeredAt = isOverwrite
                 ? (existingData.registeredAt || existingData.timestamp || nowMs)
                 : nowMs;
@@ -1554,16 +1372,243 @@
         }
     };
 
+    // --- 9.5. HỆ THỐNG NHẠC NỀN TỰ ĐỘNG PHÁT (SYNC FIREBASE RTDB) ---
+    const bgAudio = document.getElementById("bgAudio");
+    const bgmBar = document.getElementById("bgmBar");
+    const bgmToggleBtn = document.getElementById("bgmToggleBtn");
+    const bgmSoundOnIcon = document.getElementById("bgmSoundOnIcon");
+    const bgmSoundOffIcon = document.getElementById("bgmSoundOffIcon");
+    const bgmPlayPauseBtn = document.getElementById("bgmPlayPauseBtn");
+    const bgmPlayIcon = document.getElementById("bgmPlayIcon");
+    const bgmPauseIcon = document.getElementById("bgmPauseIcon");
+    const bgmStatusText = document.getElementById("bgmStatusText");
+    const bgmVolume = document.getElementById("bgmVolume");
+
+    const bgMusicUrlInput = document.getElementById("bgMusicUrlInput");
+    const saveBgMusicBtn = document.getElementById("saveBgMusicBtn");
+    const bmCurrentHint = document.getElementById("bmCurrentHint");
+
+    let currentBgmUrl = "";
+    let bgmEnabled = localStorage.getItem("bgmEnabled") !== "false";
+    let bgmUserPaused = false;
+    let bgmHasError = false;
+    let bgmAwaitingGesture = false;
+
+    const savedVol = parseFloat(localStorage.getItem("bgmVolume"));
+    const initialVol = Number.isFinite(savedVol) ? Math.min(1, Math.max(0, savedVol)) : 0.5;
+    bgAudio.volume = initialVol;
+    bgmVolume.value = initialVol;
+
+    function isValidAudioUrl(url) {
+        if (!url) return false;
+        try {
+            const parsed = new URL(url);
+            return parsed.protocol === "http:" || parsed.protocol === "https:";
+        } catch {
+            return false;
+        }
+    }
+
+    function updateBgmUI() {
+        const hasUrl = Boolean(currentBgmUrl);
+        bgmBar.classList.toggle("hidden", !hasUrl);
+
+        bgmSoundOnIcon.classList.toggle("hidden", !bgmEnabled);
+        bgmSoundOffIcon.classList.toggle("hidden", bgmEnabled);
+        bgmToggleBtn.classList.toggle("active", bgmEnabled);
+
+        const isPlaying = !bgAudio.paused && !bgAudio.ended;
+        bgmPlayIcon.classList.toggle("hidden", isPlaying);
+        bgmPauseIcon.classList.toggle("hidden", !isPlaying);
+        bgmPlayPauseBtn.classList.toggle("active", isPlaying);
+
+        if (bgmHasError) {
+            bgmStatusText.textContent = t("bgmError");
+        } else if (!bgmEnabled) {
+            bgmStatusText.textContent = t("bgmMuted");
+        } else if (isPlaying) {
+            bgmStatusText.textContent = t("bgmPlaying");
+        } else if (bgmAwaitingGesture) {
+            bgmStatusText.textContent = t("bgmTap");
+        } else {
+            bgmStatusText.textContent = t("bgmPaused");
+        }
+    }
+
+    function tryPlayBgm(silent = true) {
+        if (!currentBgmUrl || !bgmEnabled || bgmUserPaused || bgmHasError) {
+            updateBgmUI();
+            return;
+        }
+        const playPromise = bgAudio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(() => {
+                bgmAwaitingGesture = false;
+                bgmHasError = false;
+                updateBgmUI();
+            }).catch((err) => {
+                if (err && err.name === "NotAllowedError") {
+                    bgmAwaitingGesture = true;
+                    updateBgmUI();
+                } else {
+                    bgmHasError = true;
+                    updateBgmUI();
+                    if (!silent) {
+                        showToast("Không thể phát nhạc từ URL này. Vui lòng kiểm tra lại link trực tiếp.", "error");
+                    }
+                }
+            });
+        }
+    }
+
+    // Tự động phát lại khi người dùng có tương tác đầu tiên (nếu trình duyệt chặn autoplay ban đầu)
+    function handleFirstUserGesture() {
+        if (bgmAwaitingGesture && currentBgmUrl && bgmEnabled && !bgmUserPaused && !bgmHasError) {
+            tryPlayBgm(true);
+        }
+    }
+    document.addEventListener("pointerdown", handleFirstUserGesture, { passive: true });
+    document.addEventListener("keydown", handleFirstUserGesture, { passive: true });
+
+    bgAudio.addEventListener("play", updateBgmUI);
+    bgAudio.addEventListener("pause", updateBgmUI);
+    bgAudio.addEventListener("error", () => {
+        if (!currentBgmUrl) return;
+        bgmHasError = true;
+        bgmAwaitingGesture = false;
+        updateBgmUI();
+        showToast("Link nhạc nền không hợp lệ hoặc không thể phát trên trình duyệt.", "warning");
+    });
+    bgAudio.addEventListener("canplay", () => {
+        bgmHasError = false;
+        updateBgmUI();
+    });
+
+    // Nút Bật / Tắt nhạc
+    bgmToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        bgmEnabled = !bgmEnabled;
+        localStorage.setItem("bgmEnabled", String(bgmEnabled));
+        bgAudio.muted = !bgmEnabled;
+        if (!bgmEnabled) {
+            bgAudio.pause();
+            bgmAwaitingGesture = false;
+        } else {
+            bgmUserPaused = false;
+            tryPlayBgm(false);
+        }
+        updateBgmUI();
+    });
+
+    // Nút Tạm dừng / Tiếp tục
+    bgmPlayPauseBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!currentBgmUrl) return;
+        if (bgAudio.paused) {
+            bgmEnabled = true;
+            bgAudio.muted = false;
+            bgmUserPaused = false;
+            bgmHasError = false;
+            localStorage.setItem("bgmEnabled", "true");
+            tryPlayBgm(false);
+        } else {
+            bgmUserPaused = true;
+            bgmAwaitingGesture = false;
+            bgAudio.pause();
+        }
+        updateBgmUI();
+    });
+
+    // Thanh điều chỉnh âm lượng
+    bgmVolume.addEventListener("input", (e) => {
+        e.stopPropagation();
+        const vol = parseFloat(bgmVolume.value);
+        bgAudio.volume = vol;
+        localStorage.setItem("bgmVolume", String(vol));
+        if (vol > 0 && bgAudio.muted) {
+            bgAudio.muted = false;
+            bgmEnabled = true;
+            localStorage.setItem("bgmEnabled", "true");
+            updateBgmUI();
+        }
+    });
+
+    // Đồng bộ URL nhạc nền từ Firebase Realtime Database
+    onValue(ref(db, "settings/bgMusic"), (snap) => {
+        const data = snap.exists() ? snap.val() : null;
+        const url = typeof data === "string" ? data.trim() : (data && typeof data.url === "string" ? data.url.trim() : "");
+
+        if (bgMusicUrlInput && document.activeElement !== bgMusicUrlInput) {
+            bgMusicUrlInput.value = url;
+        }
+        if (bmCurrentHint) {
+            bmCurrentHint.textContent = url
+                ? `Đang áp dụng: ${url}`
+                : t("bmHint");
+        }
+
+        if (!url) {
+            currentBgmUrl = "";
+            bgmHasError = false;
+            bgmAwaitingGesture = false;
+            bgAudio.pause();
+            bgAudio.removeAttribute("src");
+            bgAudio.load();
+            updateBgmUI();
+            return;
+        }
+
+        if (!isValidAudioUrl(url)) {
+            currentBgmUrl = "";
+            bgmHasError = true;
+            bgAudio.pause();
+            updateBgmUI();
+            return;
+        }
+
+        if (url !== currentBgmUrl) {
+            currentBgmUrl = url;
+            bgmHasError = false;
+            bgmUserPaused = false;
+            bgAudio.src = url;
+            bgAudio.muted = !bgmEnabled;
+            bgAudio.load();
+            updateBgmUI();
+            if (bgmEnabled) {
+                tryPlayBgm(true);
+            }
+        }
+    });
+
+    // Quản lý nhấn nút Lưu URL nhạc nền
+    saveBgMusicBtn.addEventListener("click", async () => {
+        const rawUrl = bgMusicUrlInput.value.trim();
+
+        if (rawUrl && !isValidAudioUrl(rawUrl)) {
+            return showToast("URL không hợp lệ. Vui lòng nhập link bắt đầu bằng http:// hoặc https://", "warning");
+        }
+
+        saveBgMusicBtn.disabled = true;
+        try {
+            await set(ref(db, "settings/bgMusic"), {
+                url: rawUrl,
+                updatedAt: serverTimestamp()
+            });
+            showToast(rawUrl ? "Đã lưu link nhạc nền!" : "Đã tắt nhạc nền.", "success");
+        } catch (err) {
+            console.error("Save bgMusic error:", err);
+            showToast("Lỗi lưu URL nhạc: " + err.message, "error");
+        } finally {
+            saveBgMusicBtn.disabled = false;
+        }
+    });
+
     // --- 10. ĐIỀU HƯỚNG GIỮA KHU VỰC USER VÀ MANAGER ---
     let unsubscribeAdminData = null;
-    let unsubscribeMusicPlaylist = null;
-    let unsubscribeMusicConfig = null;
     let latestAdminData = null;
 
     function detachAdminListeners() {
         if (typeof unsubscribeAdminData === 'function') { unsubscribeAdminData(); unsubscribeAdminData = null; }
-        if (typeof unsubscribeMusicPlaylist === 'function') { unsubscribeMusicPlaylist(); unsubscribeMusicPlaylist = null; }
-        if (typeof unsubscribeMusicConfig === 'function') { unsubscribeMusicConfig(); unsubscribeMusicConfig = null; }
     }
 
     document.getElementById("managerBtn").onclick = () => {
@@ -1574,7 +1619,6 @@
 
     document.getElementById("logoutBtn").onclick = () => {
         detachAdminListeners();
-        pauseAudioPlayback();
         document.getElementById("adminPanel").classList.add("hidden");
         document.getElementById("managerBox").classList.add("hidden");
         document.getElementById("userCard").classList.remove("hidden");
@@ -1629,7 +1673,6 @@
         document.getElementById("loginSection").classList.add("hidden");
         document.getElementById("adminPanel").classList.remove("hidden");
         subscribeAdminDataRealtime();
-        subscribeMusicRealtime();
     }
 
     // --- 12. LOGIC DASHBOARD QUẢN TRỊ VIÊN REALTIME (onValue + THỜI GIAN ĐĂNG KÝ/CẬP NHẬT) ---
@@ -1834,395 +1877,6 @@
             }
         }
     };
-
-    // --- 13.5. TRÌNH PHÁT NHẠC DASHBOARD (FIREBASE RTDB + STORAGE) ---
-    const adminAudio = document.getElementById("adminAudio");
-    const musicPlayerCard = document.getElementById("musicPlayerCard");
-    const mpDisc = document.getElementById("mpDisc");
-    const mpTrackName = document.getElementById("mpTrackName");
-    const mpStatus = document.getElementById("mpStatus");
-    const mpPowerBtn = document.getElementById("mpPowerBtn");
-    const mpToggleDrawerBtn = document.getElementById("mpToggleDrawerBtn");
-    const mpDrawer = document.getElementById("mpDrawer");
-    const mpProgress = document.getElementById("mpProgress");
-    const mpCurrentTime = document.getElementById("mpCurrentTime");
-    const mpDuration = document.getElementById("mpDuration");
-    const mpPrevBtn = document.getElementById("mpPrevBtn");
-    const mpPlayPauseBtn = document.getElementById("mpPlayPauseBtn");
-    const mpPlayIcon = document.getElementById("mpPlayIcon");
-    const mpPauseIcon = document.getElementById("mpPauseIcon");
-    const mpNextBtn = document.getElementById("mpNextBtn");
-    const mpRepeatBtn = document.getElementById("mpRepeatBtn");
-    const mpVolume = document.getElementById("mpVolume");
-    const mpUrlTitleInput = document.getElementById("mpUrlTitleInput");
-    const mpUrlInput = document.getElementById("mpUrlInput");
-    const mpAddUrlBtn = document.getElementById("mpAddUrlBtn");
-    const mpUploadTriggerBtn = document.getElementById("mpUploadTriggerBtn");
-    const mpFileInput = document.getElementById("mpFileInput");
-    const mpUploadStatus = document.getElementById("mpUploadStatus");
-    const mpPlaylistEl = document.getElementById("mpPlaylist");
-
-    let playlist = [];
-    let currentTrackIndex = 0;
-    let musicEnabled = true;
-    let repeatTrack = false;
-    let isSeeking = false;
-
-    function formatAudioTime(sec) {
-        if (!Number.isFinite(sec) || sec < 0) return "00:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function updateMusicStatusText(customKey = null) {
-        if (!musicEnabled) {
-            mpStatus.textContent = t('mpDisabled');
-        } else if (customKey) {
-            mpStatus.textContent = t(customKey);
-        } else if (playlist.length === 0) {
-            mpStatus.textContent = t('mpPaused');
-        } else if (!adminAudio.paused) {
-            mpStatus.textContent = t('mpPlaying');
-        } else {
-            mpStatus.textContent = t('mpPaused');
-        }
-    }
-
-    function updatePlayPauseUI() {
-        const playing = !adminAudio.paused;
-        mpPlayIcon.classList.toggle("hidden", playing);
-        mpPauseIcon.classList.toggle("hidden", !playing);
-        mpDisc.classList.toggle("playing", playing);
-        updateMusicStatusText();
-    }
-
-    function pauseAudioPlayback() {
-        adminAudio.pause();
-        updatePlayPauseUI();
-    }
-
-    function loadTrack(index, shouldPlay = false) {
-        if (playlist.length === 0) {
-            adminAudio.removeAttribute("src");
-            adminAudio.load();
-            mpTrackName.textContent = t('mpNoTrack');
-            mpProgress.value = 0;
-            mpCurrentTime.textContent = "00:00";
-            mpDuration.textContent = "00:00";
-            updatePlayPauseUI();
-            renderPlaylistUI();
-            return;
-        }
-        currentTrackIndex = ((index % playlist.length) + playlist.length) % playlist.length;
-        const track = playlist[currentTrackIndex];
-        mpTrackName.textContent = track.title || "Untitled";
-        if (adminAudio.src !== track.url) {
-            adminAudio.src = track.url;
-        }
-        renderPlaylistUI();
-        if (shouldPlay && musicEnabled) {
-            updateMusicStatusText('mpLoading');
-            adminAudio.play().then(() => {
-                updatePlayPauseUI();
-            }).catch((err) => {
-                console.warn("Audio play failed:", err);
-                updateMusicStatusText('mpError');
-                showToast(t('mpError'), "warning");
-            });
-        } else {
-            updatePlayPauseUI();
-        }
-    }
-
-    function renderPlaylistUI() {
-        if (playlist.length === 0) {
-            mpPlaylistEl.innerHTML = `<div class="activity-empty">${t('mpEmptyList')}</div>`;
-            return;
-        }
-        mpPlaylistEl.innerHTML = playlist.map((track, idx) => {
-            const isActive = idx === currentTrackIndex;
-            const badge = track.source === 'storage' ? 'MP3' : 'URL';
-            return `
-                <div class="mp-track-item ${isActive ? 'active' : ''}" data-idx="${idx}">
-                    <div class="mp-track-info">
-                        <span class="mp-track-index">${String(idx + 1).padStart(2, '0')}</span>
-                        <span class="mp-track-title">${escapeHtml(track.title || 'Untitled')}</span>
-                        <span class="mp-track-badge">${badge}</span>
-                    </div>
-                    <div class="mp-track-btns">
-                        <button type="button" class="mp-mini-btn" data-action="rename" data-id="${track.id}" title="Đổi tên">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                        </button>
-                        <button type="button" class="mp-mini-btn danger" data-action="delete" data-id="${track.id}" title="Xóa">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-                        </button>
-                    </div>
-                </div>
-            `;
-        }).join('');
-    }
-
-    function subscribeMusicRealtime() {
-        if (typeof unsubscribeMusicPlaylist === 'function') unsubscribeMusicPlaylist();
-        if (typeof unsubscribeMusicConfig === 'function') unsubscribeMusicConfig();
-
-        unsubscribeMusicConfig = onValue(ref(db, "settings/music/config"), (snap) => {
-            const cfg = snap.exists() ? (snap.val() || {}) : {};
-            if (typeof cfg.enabled === 'boolean') {
-                musicEnabled = cfg.enabled;
-                mpPowerBtn.textContent = musicEnabled ? "ON" : "OFF";
-                mpPowerBtn.classList.toggle("active", musicEnabled);
-                musicPlayerCard.classList.toggle("disabled-mode", !musicEnabled);
-                if (!musicEnabled) pauseAudioPlayback();
-            }
-            if (typeof cfg.repeat === 'boolean') {
-                repeatTrack = cfg.repeat;
-                adminAudio.loop = repeatTrack;
-                mpRepeatBtn.classList.toggle("active", repeatTrack);
-            }
-            if (typeof cfg.volume === 'number') {
-                const vol = Math.min(1, Math.max(0, cfg.volume));
-                adminAudio.volume = vol;
-                mpVolume.value = vol;
-            }
-            updateMusicStatusText();
-        });
-
-        unsubscribeMusicPlaylist = onValue(ref(db, "settings/music/playlist"), (snap) => {
-            const raw = snap.exists() ? (snap.val() || {}) : {};
-            const prevTrackId = playlist[currentTrackIndex]?.id || null;
-
-            playlist = Object.keys(raw).map(id => ({
-                id,
-                ...raw[id]
-            })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-
-            if (playlist.length === 0) {
-                currentTrackIndex = 0;
-                loadTrack(0, false);
-                return;
-            }
-
-            const preservedIdx = prevTrackId ? playlist.findIndex(item => item.id === prevTrackId) : 0;
-            currentTrackIndex = preservedIdx >= 0 ? preservedIdx : 0;
-
-            const currentTrack = playlist[currentTrackIndex];
-            mpTrackName.textContent = currentTrack.title || "Untitled";
-            if (!adminAudio.src || adminAudio.src !== currentTrack.url) {
-                adminAudio.src = currentTrack.url;
-            }
-            renderPlaylistUI();
-            updatePlayPauseUI();
-        });
-    }
-
-    mpToggleDrawerBtn.addEventListener("click", () => {
-        mpDrawer.classList.toggle("hidden");
-        mpToggleDrawerBtn.classList.toggle("active", !mpDrawer.classList.contains("hidden"));
-    });
-
-    mpPowerBtn.addEventListener("click", async () => {
-        musicEnabled = !musicEnabled;
-        if (!musicEnabled) pauseAudioPlayback();
-        await update(ref(db, "settings/music/config"), { enabled: musicEnabled });
-    });
-
-    mpPlayPauseBtn.addEventListener("click", () => {
-        if (!musicEnabled) return showToast(t('mpDisabled'), "warning");
-        if (playlist.length === 0) return showToast(t('mpEmptyList'), "warning");
-        if (adminAudio.paused) {
-            if (!adminAudio.src) loadTrack(currentTrackIndex, true);
-            else {
-                updateMusicStatusText('mpLoading');
-                adminAudio.play().then(updatePlayPauseUI).catch(() => {
-                    updateMusicStatusText('mpError');
-                    showToast(t('mpError'), "warning");
-                });
-            }
-        } else {
-            pauseAudioPlayback();
-        }
-    });
-
-    mpPrevBtn.addEventListener("click", () => {
-        if (playlist.length === 0) return;
-        loadTrack(currentTrackIndex - 1, !adminAudio.paused && musicEnabled);
-    });
-
-    mpNextBtn.addEventListener("click", () => {
-        if (playlist.length === 0) return;
-        loadTrack(currentTrackIndex + 1, !adminAudio.paused && musicEnabled);
-    });
-
-    mpRepeatBtn.addEventListener("click", async () => {
-        repeatTrack = !repeatTrack;
-        adminAudio.loop = repeatTrack;
-        mpRepeatBtn.classList.toggle("active", repeatTrack);
-        await update(ref(db, "settings/music/config"), { repeat: repeatTrack });
-    });
-
-    mpVolume.addEventListener("input", () => {
-        adminAudio.volume = parseFloat(mpVolume.value);
-    });
-    mpVolume.addEventListener("change", async () => {
-        await update(ref(db, "settings/music/config"), { volume: parseFloat(mpVolume.value) });
-    });
-
-    adminAudio.addEventListener("timeupdate", () => {
-        if (isSeeking || !adminAudio.duration) return;
-        mpProgress.value = (adminAudio.currentTime / adminAudio.duration) * 100;
-        mpCurrentTime.textContent = formatAudioTime(adminAudio.currentTime);
-        mpDuration.textContent = formatAudioTime(adminAudio.duration);
-    });
-    adminAudio.addEventListener("loadedmetadata", () => {
-        mpDuration.textContent = formatAudioTime(adminAudio.duration);
-    });
-    adminAudio.addEventListener("play", updatePlayPauseUI);
-    adminAudio.addEventListener("pause", updatePlayPauseUI);
-    adminAudio.addEventListener("ended", () => {
-        if (!repeatTrack && playlist.length > 0 && musicEnabled) {
-            loadTrack(currentTrackIndex + 1, true);
-        }
-    });
-
-    mpProgress.addEventListener("input", () => {
-        isSeeking = true;
-        if (adminAudio.duration) {
-            mpCurrentTime.textContent = formatAudioTime((mpProgress.value / 100) * adminAudio.duration);
-        }
-    });
-    mpProgress.addEventListener("change", () => {
-        if (adminAudio.duration) {
-            adminAudio.currentTime = (mpProgress.value / 100) * adminAudio.duration;
-        }
-        isSeeking = false;
-    });
-
-    // Thêm bài hát từ URL trực tiếp
-    mpAddUrlBtn.addEventListener("click", async () => {
-        const url = mpUrlInput.value.trim();
-        let title = mpUrlTitleInput.value.trim();
-        if (!url || (!url.startsWith("http://") && !url.startsWith("https://"))) {
-            return showToast("Vui lòng nhập URL hợp lệ (http/https)", "warning");
-        }
-        if (!title) {
-            try {
-                const seg = url.split("?")[0].split("/").pop() || "Track";
-                title = decodeURIComponent(seg).replace(/\.[^/.]+$/, "");
-            } catch {
-                title = "Track URL";
-            }
-        }
-        try {
-            const newTrackRef = push(ref(db, "settings/music/playlist"));
-            await set(newTrackRef, {
-                title,
-                url,
-                source: "url",
-                createdAt: Date.now()
-            });
-            mpUrlInput.value = "";
-            mpUrlTitleInput.value = "";
-            showToast("Đã thêm bài hát!", "success");
-        } catch (err) {
-            console.error(err);
-            showToast("Lỗi lưu bài hát: " + err.message, "error");
-        }
-    });
-
-    // Tải tệp MP3 lên Firebase Storage và lưu URL vào RTDB
-    mpUploadTriggerBtn.addEventListener("click", () => mpFileInput.click());
-    mpFileInput.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const customTitle = mpUrlTitleInput.value.trim() || file.name.replace(/\.[^/.]+$/, "");
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const storagePath = `music/${Date.now()}_${safeName}`;
-        const fileStorageRef = sRef(storage, storagePath);
-
-        mpUploadStatus.classList.remove("hidden");
-        mpUploadStatus.textContent = "Đang tải lên: 0%";
-        mpUploadTriggerBtn.disabled = true;
-
-        const uploadTask = uploadBytesResumable(fileStorageRef, file, { contentType: file.type || "audio/mpeg" });
-        uploadTask.on(
-            "state_changed",
-            (snapshot) => {
-                const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-                mpUploadStatus.textContent = `Đang tải lên: ${pct}%`;
-            },
-            (error) => {
-                console.error("Storage upload error:", error);
-                mpUploadStatus.classList.add("hidden");
-                mpUploadTriggerBtn.disabled = false;
-                mpFileInput.value = "";
-                showToast("Lỗi tải MP3 (kiểm tra Firebase Storage): " + error.message, "error");
-            },
-            async () => {
-                try {
-                    const downloadUrl = await getDownloadURL(uploadTask.snapshot.ref);
-                    const newTrackRef = push(ref(db, "settings/music/playlist"));
-                    await set(newTrackRef, {
-                        title: customTitle,
-                        url: downloadUrl,
-                        source: "storage",
-                        storagePath,
-                        createdAt: Date.now()
-                    });
-                    mpUrlTitleInput.value = "";
-                    showToast("Tải MP3 thành công!", "success");
-                } catch (err) {
-                    console.error(err);
-                    showToast("Lỗi lưu URL nhạc: " + err.message, "error");
-                } finally {
-                    mpUploadStatus.classList.add("hidden");
-                    mpUploadTriggerBtn.disabled = false;
-                    mpFileInput.value = "";
-                }
-            }
-        );
-    });
-
-    // Chọn bài, đổi tên, xóa bài trong Playlist
-    mpPlaylistEl.addEventListener("click", async (e) => {
-        const btn = e.target.closest("button[data-action]");
-        if (btn) {
-            e.stopPropagation();
-            const action = btn.getAttribute("data-action");
-            const id = btn.getAttribute("data-id");
-            const track = playlist.find(item => item.id === id);
-            if (!track) return;
-
-            if (action === "rename") {
-                const newTitle = prompt("Nhập tên bài hát mới:", track.title || "");
-                if (newTitle && newTitle.trim()) {
-                    await update(ref(db, `settings/music/playlist/${id}`), { title: newTitle.trim() });
-                    showToast("Đã đổi tên bài hát", "success");
-                }
-            } else if (action === "delete") {
-                if (!confirm(`Xóa bài "${track.title}" khỏi danh sách?`)) return;
-                try {
-                    if (track.source === "storage" && track.storagePath) {
-                        await deleteObject(sRef(storage, track.storagePath)).catch(() => {});
-                    }
-                    await remove(ref(db, `settings/music/playlist/${id}`));
-                    showToast("Đã xóa bài hát", "success");
-                } catch (err) {
-                    showToast("Lỗi xóa bài: " + err.message, "error");
-                }
-            }
-            return;
-        }
-
-        const item = e.target.closest(".mp-track-item");
-        if (item) {
-            const idx = parseInt(item.getAttribute("data-idx"), 10);
-            if (!Number.isNaN(idx)) {
-                loadTrack(idx, musicEnabled);
-            }
-        }
-    });
 
     // --- 14. HÀM TIỆN ÍCH (UTILITIES) ---
     function animateNumberCounter(elementId, startValue, endValue, durationMs) {
